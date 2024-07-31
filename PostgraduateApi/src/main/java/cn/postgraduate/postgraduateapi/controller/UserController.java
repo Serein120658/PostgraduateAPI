@@ -1,6 +1,7 @@
 package cn.postgraduate.postgraduateapi.controller;
 
 import cn.postgraduate.postgraduateapi.common.response.JsonResult;
+import cn.postgraduate.postgraduateapi.common.response.StatusCode;
 import cn.postgraduate.postgraduateapi.pojo.dto.UserLoginDTO;
 import cn.postgraduate.postgraduateapi.pojo.mapper.UserMapper;
 import cn.postgraduate.postgraduateapi.pojo.vo.UserVO;
@@ -28,6 +29,9 @@ public class UserController {
         log.debug("login" + userLoginDTO.toString());
 
         UserVO userVO = userMapper.login(userLoginDTO);
+        if (userVO == null) {
+            return new JsonResult(StatusCode.PHONE_PASSWORD_ERROR);
+        }
         return JsonResult.success(userVO);
     }
 }
