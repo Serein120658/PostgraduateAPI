@@ -2,11 +2,13 @@ package cn.postgraduate.postgraduateapi.utils;
 
 import cn.postgraduate.postgraduateapi.mapper.UserMapper;
 import cn.postgraduate.postgraduateapi.pojo.entity.File;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -14,44 +16,52 @@ import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+@Slf4j
 @Service
 public class FileServices {
 
-    private static final String UPLOAD_DIR = "./img";
+    private static final String UPLOAD_DIR = "./PostgraduateApi/src/main/resources/static/img";
     private static final SimpleDateFormat SDF = new SimpleDateFormat("yyyyMMddHHmmssSSS");
 
     @Autowired
     private UserMapper userMapper;
 
     public File saveFile(MultipartFile file, long noteId) {
-        // 创建File实体对象
-        File fileEntity = new File();
-        fileEntity.setOriginalFileName(file.getOriginalFilename());
-        fileEntity.setFileSize(file.getSize());
-        fileEntity.setFileType(file.getContentType());
-        fileEntity.setNoteId(noteId);
+        try {
+            // 创建File实体对象
+            File fileEntity = new File();
+            fileEntity.setOriginalFileName(file.getOriginalFilename());
+            fileEntity.setFileSize(file.getSize());
+            fileEntity.setFileType(file.getContentType());
+            fileEntity.setNoteId(noteId);
 
-        // 生成新文件名
-        String timestamp = SDF.format(new Date());
-        String fileExtension = FilenameUtils.getExtension(file.getOriginalFilename());
-        String newFileName = timestamp + "." + fileExtension;
+            // 生成新文件名
+            String timestamp = SDF.format(new Date());
+            String fileExtension = FilenameUtils.getExtension(file.getOriginalFilename());
+            String newFileName = timestamp + "." + fileExtension;
+            fileEntity.setFileName(newFileName);
 
-        // 设置文件路径
-        String filePath = UPLOAD_DIR + newFileName;
-        fileEntity.setFilePath(filePath);
+            // 构建完整的文件路径
+            Path uploadPath = Paths.get(UPLOAD_DIR);
+            Path filePath = uploadPath.resolve(newFileName);
 
-        // 保存文件实体到数据库
-        userMapper.uploadFile(fileEntity);
+            // 确保目录存在
+            Files.createDirectories(uploadPath);
 
-        // 保存文件到磁盘
-        Path path = Paths.get(filePath);
-        try{
-            Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
-        }catch (Exception e){
+            // 设置文件路径（这里使用相对路径，以便于在数据库中存储和后续访问）
+            fileEntity.setFilePath("/img/" + newFileName);
+
+            // 保存文件到磁盘
+            Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+
+            // 保存文件实体到数据库
+            userMapper.uploadFile(fileEntity);
+
+            return fileEntity;
+        } catch (IOException e) {
+            // 处理异常，可以抛出自定义异常或记录日志
             e.printStackTrace();
+            return null;
         }
-
-
-        return fileEntity;
     }
 }

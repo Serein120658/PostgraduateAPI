@@ -12,13 +12,13 @@
     </select>
 
 <!--    插入note表-->
-    <insert id="uploadNote" parameterType="cn.postgraduate.postgraduateapi.pojo.entity.Note">
-        insert into note(title, description, created_at, updated_at, user_id)
-        values (#{title}, #{description}, #{createdAt}, #{updatedAt}, #{userId})
+    <insert id="uploadNote" parameterType="cn.postgraduate.postgraduateapi.pojo.entity.Note" useGeneratedKeys="true" keyProperty="id">
+        insert into note(id,title, description, created_at, updated_at, user_id)
+        values (null,#{title}, #{description}, #{createdAt}, #{updatedAt}, #{userId})
     </insert>
 
 <!--    插入file表-->
-    <insert id="uploadFile" parameterType="cn.postgraduate.postgraduateapi.pojo.entity.File">
+    <insert id="uploadFile" parameterType="cn.postgraduate.postgraduateapi.pojo.entity.File" keyProperty="id">
         insert into file(file_name, file_path, file_size, file_type, note_id, original_file_name)
         values (#{fileName}, #{filePath}, #{fileSize}, #{fileType}, #{noteId}, #{originalFileName})
     </insert>

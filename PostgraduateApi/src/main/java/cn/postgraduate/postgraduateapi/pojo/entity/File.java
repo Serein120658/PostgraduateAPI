@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 public class File {
+    private long id;
 
     private String fileName;
 
