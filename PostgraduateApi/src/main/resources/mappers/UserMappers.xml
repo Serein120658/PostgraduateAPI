@@ -10,4 +10,7 @@
         where phone = #{phone}
           and password = #{password}
     </select>
+
+<!--    插入note表-->
+
 </mapper>
