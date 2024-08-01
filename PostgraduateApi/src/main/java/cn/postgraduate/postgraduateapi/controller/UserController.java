@@ -7,8 +7,10 @@ import cn.postgraduate.postgraduateapi.mapper.UserMapper;
 import cn.postgraduate.postgraduateapi.pojo.dto.UserUploadNoteDTO;
 import cn.postgraduate.postgraduateapi.pojo.entity.Note;
 import cn.postgraduate.postgraduateapi.pojo.vo.UserVO;
+import cn.postgraduate.postgraduateapi.utils.FileServices;
 import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,6 +27,9 @@ public class UserController {
     // 自动装配
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private FileServices fileService;
 
     @PostMapping("login")
     public JsonResult login(@RequestBody UserLoginDTO userLoginDTO) {
@@ -59,22 +64,25 @@ public class UserController {
             note.setTitle(userUploadNoteDTO.getTitle());
             note.setDescription(userUploadNoteDTO.getDescription());
             note.setUserId(userUploadNoteDTO.getUserId());
-            note.setCreateTime(new Date());
-            note.setUpdateTime(new Date());
+            note.setCreatedAt(new Date());
+            note.setUpdatedAt(new Date());
 
-//            userMapper.uploadNote(note);
+            // 向note表中插入数据
+            int result = userMapper.uploadNote(note);
+            if (result == 0) {
+                return new JsonResult(StatusCode.FAILED);
+            }
+
+            // 获取自增的id
+            long noteId = note.getId();
 
             List<MultipartFile> files = userUploadNoteDTO.getFileList();
-            for (int i = 0; i < files.size(); i++) {
-                MultipartFile file = files.get(i);
-                log.debug("文件 " + (i+1) + ":");
-                log.debug("  名称: " + file.getOriginalFilename());
-                log.debug("  大小: " + file.getSize() + " bytes");
-                log.debug("  类型: " + file.getContentType());
-
-                // 这里可以添加保存文件的逻辑
-                // saveFile(file);
+            for (MultipartFile file : files) {
+                fileService.saveFile(file, noteId);
             }
+
+
+
 
             // 处理笔记上传逻辑
             // ...

@@ -10,8 +10,8 @@ public class Note {
     private long id;
     private String title;
     private String description;
-    private Date createTime;
-    private Date updateTime;
+    private Date createdAt;
+    private Date updatedAt;
     private long userId;
 
 }
