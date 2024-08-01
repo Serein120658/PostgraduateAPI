@@ -3,7 +3,7 @@ package cn.postgraduate.postgraduateapi.controller;
 import cn.postgraduate.postgraduateapi.common.response.JsonResult;
 import cn.postgraduate.postgraduateapi.common.response.StatusCode;
 import cn.postgraduate.postgraduateapi.pojo.dto.UserLoginDTO;
-import cn.postgraduate.postgraduateapi.pojo.mapper.UserMapper;
+import cn.postgraduate.postgraduateapi.mapper.UserMapper;
 import cn.postgraduate.postgraduateapi.pojo.vo.UserVO;
 import io.swagger.annotations.Api;
 import lombok.extern.slf4j.Slf4j;
