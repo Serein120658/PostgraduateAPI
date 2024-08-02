@@ -1,4 +1,4 @@
-package cn.postgraduate.postgraduateapi.pojo.entity;
+package cn.postgraduate.postgraduateapi.user.pojo.entity;
 
 import lombok.Data;
 
@@ -10,7 +10,7 @@ public class Note {
     private long id;
     private String title;
     private String description;
-    private Date createdAt;
+    private Date createdTime;
     private Date updatedAt;
     private long userId;
 

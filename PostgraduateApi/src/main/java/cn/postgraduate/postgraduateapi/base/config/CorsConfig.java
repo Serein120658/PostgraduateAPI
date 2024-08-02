@@ -1,4 +1,4 @@
-package cn.postgraduate.postgraduateapi.config;
+package cn.postgraduate.postgraduateapi.base.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;

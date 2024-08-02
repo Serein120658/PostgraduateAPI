@@ -1,7 +1,7 @@
-package cn.postgraduate.postgraduateapi.utils;
+package cn.postgraduate.postgraduateapi.user.utils;
 
-import cn.postgraduate.postgraduateapi.mapper.UserMapper;
-import cn.postgraduate.postgraduateapi.pojo.entity.File;
+import cn.postgraduate.postgraduateapi.user.mapper.UserMapper;
+import cn.postgraduate.postgraduateapi.user.pojo.entity.File;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Autowired;

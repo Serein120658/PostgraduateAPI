@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="cn.postgraduate.postgraduateapi.mapper.UserMapper">
+<mapper namespace="cn.postgraduate.postgraduateapi.user.mapper.UserMapper">
 
-    <select id="login" resultType="cn.postgraduate.postgraduateapi.pojo.vo.UserVO">
+    <select id="login" resultType="cn.postgraduate.postgraduateapi.user.pojo.vo.UserVO">
         select id, username, nickname, avatar, phone, age
         from user
         where phone = #{phone}
@@ -12,14 +12,46 @@
     </select>
 
 <!--    插入note表-->
-    <insert id="uploadNote" parameterType="cn.postgraduate.postgraduateapi.pojo.entity.Note" useGeneratedKeys="true" keyProperty="id">
-        insert into note(id,title, description, created_at, updated_at, user_id)
-        values (null,#{title}, #{description}, #{createdAt}, #{updatedAt}, #{userId})
+    <insert id="uploadNote" parameterType="cn.postgraduate.postgraduateapi.user.pojo.entity.Note" useGeneratedKeys="true" keyProperty="id">
+        insert into note(id,title, description, created_time, updated_at, user_id)
+        values (null,#{title}, #{description}, #{createdTime}, #{updatedAt}, #{userId})
     </insert>
 
 <!--    插入file表-->
-    <insert id="uploadFile" parameterType="cn.postgraduate.postgraduateapi.pojo.entity.File" keyProperty="id">
+    <insert id="uploadFile" parameterType="cn.postgraduate.postgraduateapi.user.pojo.entity.File" keyProperty="id">
         insert into file(file_name, file_path, file_size, file_type, note_id, original_file_name)
         values (#{fileName}, #{filePath}, #{fileSize}, #{fileType}, #{noteId}, #{originalFileName})
     </insert>
+
+
+    <resultMap id="noteListMap" type="cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO">
+        <id column="note_id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="created_time" property="createdTime"/>
+        <collection property="fileList" ofType="cn.postgraduate.postgraduateapi.user.pojo.vo.FileListVO">
+            <id column="file_id" property="id"/>
+            <result column="file_path" property="filePath"/>
+            <result column="original_file_name" property="originalFileName"/>
+            <result column="file_name" property="fileName"/>
+            <result column="file_type" property="fileType"/>
+        </collection>
+    </resultMap>
+
+    <select id="getTodayNoteList" resultMap="noteListMap">
+        SELECT n.id AS note_id,
+               n.title,
+               n.description,
+               n.created_time,
+               f.id AS file_id,
+               f.file_path,
+               f.original_file_name,
+               f.file_name,
+               f.file_type
+        FROM note n
+                 LEFT JOIN file f ON n.id = f.note_id
+        WHERE n.user_id = #{userId}
+        AND DATE (n.created_time) = CURDATE()
+        ORDER BY n.created_time DESC
+    </select>
 </mapper>

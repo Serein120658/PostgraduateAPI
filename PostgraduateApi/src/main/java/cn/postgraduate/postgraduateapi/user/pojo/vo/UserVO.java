@@ -1,4 +1,4 @@
-package cn.postgraduate.postgraduateapi.pojo.vo;
+package cn.postgraduate.postgraduateapi.user.pojo.vo;
 
 import lombok.Data;
 

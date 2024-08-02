@@ -1,4 +1,4 @@
-package cn.postgraduate.postgraduateapi.common.response;
+package cn.postgraduate.postgraduateapi.base.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

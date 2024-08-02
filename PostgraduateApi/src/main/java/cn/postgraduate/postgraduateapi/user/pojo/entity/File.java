@@ -1,4 +1,4 @@
-package cn.postgraduate.postgraduateapi.pojo.entity;
+package cn.postgraduate.postgraduateapi.user.pojo.entity;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
