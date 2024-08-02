@@ -9,9 +9,14 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public enum StatusCode {
 
-    SUCCESS(200, "成功"),
-    PHONE_PASSWORD_ERROR(400, "手机号或密码错误"),
-    FAILED(126001, "失败");
+    SUCCESS(1265500, "成功"),
+    FAILED(1265501, "失败"),
+    PHONE_PASSWORD_ERROR(1265502, "手机号或密码错误"),
+    NOT_LOGIN(1265503, "未登录"),
+    NOT_NOTE_LIST_FOUND(1265504, "笔记列表未找到"),
+    SUCCESS_UPLOAD_NOTE(1265505, "上传笔记成功");
+
+
 
     private Integer code;
     private String message;

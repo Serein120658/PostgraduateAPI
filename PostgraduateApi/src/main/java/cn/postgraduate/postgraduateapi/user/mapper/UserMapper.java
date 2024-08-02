@@ -1,6 +1,6 @@
 package cn.postgraduate.postgraduateapi.user.mapper;
 
-import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginDTO;
+import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
 import cn.postgraduate.postgraduateapi.user.pojo.entity.File;
 import cn.postgraduate.postgraduateapi.user.pojo.entity.Note;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO;
@@ -11,7 +11,7 @@ import java.util.List;
 
 public interface UserMapper {
 
-    UserVO login(UserLoginDTO userLoginDTO);
+    UserVO login(UserLoginParam userLoginParam);
 
     int uploadNote(Note note);
 

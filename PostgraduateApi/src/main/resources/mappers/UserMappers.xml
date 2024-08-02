@@ -51,7 +51,7 @@
         FROM note n
                  LEFT JOIN file f ON n.id = f.note_id
         WHERE n.user_id = #{userId}
-        AND DATE (n.created_time) = CURDATE()
+        AND DATE (n.created_time) = CURDATE() AND f.file_type LIKE 'image%'
         ORDER BY n.created_time DESC
     </select>
 </mapper>
