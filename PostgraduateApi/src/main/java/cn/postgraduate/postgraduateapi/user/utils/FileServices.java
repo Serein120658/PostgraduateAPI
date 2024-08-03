@@ -51,7 +51,9 @@ public class FileServices {
             // 设置文件路径（这里使用相对路径，以便于在数据库中存储和后续访问）
             fileEntity.setFilePath("/img/" + newFileName);
 
-            // 保存文件到磁盘
+            // 保存文件到磁盘  下面这种方法，对于多文件和多用户上传大文件，可能会造成内存溢出，会存在很大的性能问题
+
+            // 通过claude，对于这种情况，
             Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
             // 保存文件实体到数据库

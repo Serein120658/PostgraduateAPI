@@ -26,7 +26,6 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private UserMapper userMapper;
 
-
     @Autowired
     private FileServices fileService;
 
@@ -74,6 +73,21 @@ public class UserServiceImpl implements UserService {
             throw new ServiceException(StatusCode.NOT_NOTE_LIST_FOUND);
         }
 
+        return noteList;
+    }
+
+
+    @Override
+    public List<NoteListVO> getEarlyNoteList(long userId,Integer pageNum){
+        log.debug("获取以往笔记业务逻辑：", userId , pageNum);
+
+        // 计算起始页码
+        pageNum = (pageNum - 1) * 10;
+
+        List<NoteListVO> noteList = userMapper.getEarlyNoteList(userId,pageNum);
+        if (noteList.isEmpty()){
+            throw new ServiceException(StatusCode.NOT_NOTE_LIST_FOUND);
+        }
         return noteList;
     }
 }

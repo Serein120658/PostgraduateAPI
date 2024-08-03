@@ -13,6 +13,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -56,7 +57,7 @@ public class UserController {
     }
 
     @GetMapping("getTodayNoteList")
-    @ApiOperation(value = "获取笔记列表")
+    @ApiOperation(value = "获取今日笔记列表")
     public JsonResult getTodayNoteList(@RequestParam  Integer userId){
         log.debug("getNoteList" + userId);
 
@@ -65,4 +66,23 @@ public class UserController {
         return JsonResult.success(noteList);
 
     }
+    /**
+     * 由于昨日笔记很很多，采取一次查10条数据的方式
+     * @param userId  用户id
+     * @Param paegNum  页码
+     */
+    @GetMapping("getEarlyNoteList")
+    @ApiOperation(value = "获取以往笔记列表")
+    public JsonResult getEarlyNoteList(@RequestParam  long userId, @RequestParam  Integer pageNum){
+
+
+        List<NoteListVO> noteList = userService.getEarlyNoteList(userId,pageNum);
+
+        return JsonResult.success(noteList);
+    }
+
+
+
+
+
 }

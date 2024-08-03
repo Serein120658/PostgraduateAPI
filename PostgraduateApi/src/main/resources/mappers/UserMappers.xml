@@ -54,4 +54,23 @@
         AND DATE (n.created_time) = CURDATE() AND f.file_type LIKE 'image%'
         ORDER BY n.created_time DESC
     </select>
+
+    <select id="getEarlyNoteList" resultMap="noteListMap">
+        SELECT n.id AS note_id,
+               n.title,
+               n.description,
+               n.created_time,
+               f.id AS file_id,
+               f.file_path,
+               f.original_file_name,
+               f.file_name,
+               f.file_type
+        FROM note n
+                 LEFT JOIN file f ON n.id = f.note_id
+        WHERE n.user_id = #{userId}
+          AND <![CDATA[n.created_time < CURDATE()]]> AND f.file_type LIKE 'image%'
+        ORDER BY n.created_time DESC
+            LIMIT #{pageNum},10
+    </select>
+
 </mapper>

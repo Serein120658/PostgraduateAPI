@@ -4,6 +4,7 @@ import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.UserVO;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -14,4 +15,6 @@ public interface UserService  {
     int uploadNote(UserUploadNoteParam userUploadNoteParam);
 
     List<NoteListVO> getTodayNoteList(long userId);
+
+    List<NoteListVO> getEarlyNoteList( long userId,  Integer pageNum);
 }
