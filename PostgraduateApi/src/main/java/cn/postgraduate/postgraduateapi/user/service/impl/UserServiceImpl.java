@@ -79,7 +79,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<NoteListVO> getEarlyNoteList(long userId,Integer pageNum){
-        log.debug("获取以往笔记业务逻辑：", userId , pageNum);
+        log.debug("获取以往笔记业务逻辑：", userId +"页码：" + pageNum);
 
         // 计算起始页码
         pageNum = (pageNum - 1) * 10;
@@ -88,6 +88,12 @@ public class UserServiceImpl implements UserService {
         if (noteList.isEmpty()){
             throw new ServiceException(StatusCode.NOT_NOTE_LIST_FOUND);
         }
+        // 当获取到的数据一次小于10条的时候，说明已经没有数据了
+        // 此时要告诉用户，已经没有数据了
+//        log.debug("获取以往笔记业务逻辑：", noteList.size());
+//        if (noteList.size() < 10){
+//            throw new ServiceException(StatusCode.NO_MORE_NOTE);
+//        }
         return noteList;
     }
 }
