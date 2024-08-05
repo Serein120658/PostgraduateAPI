@@ -20,7 +20,7 @@ import java.util.Date;
 @Service
 public class FileServices {
 
-    private static final String UPLOAD_DIR = "./PostgraduateApi/src/main/resources/static/img";
+    private static final String UPLOAD_DIR = "./noteFiles/img";
     private static final SimpleDateFormat SDF = new SimpleDateFormat("yyyyMMddHHmmssSSS");
 
     @Autowired
