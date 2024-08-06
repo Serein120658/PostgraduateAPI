@@ -3,6 +3,7 @@ package cn.postgraduate.postgraduateapi.user.service.impl;
 import cn.postgraduate.postgraduateapi.base.exception.ServiceException;
 import cn.postgraduate.postgraduateapi.base.response.StatusCode;
 import cn.postgraduate.postgraduateapi.user.mapper.UserMapper;
+import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteListParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.entity.Note;
@@ -78,13 +79,23 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public List<NoteListVO> getEarlyNoteList(long userId,Integer pageNum){
-        log.debug("获取以往笔记业务逻辑：", userId +"页码：" + pageNum);
+    public List<NoteListVO> getEarlyNoteList(GetEarlyNoteListParam getEarlyNoteListParam){
+        log.debug("获取以往笔记业务逻辑：getEarlyNoteListParam", getEarlyNoteListParam);
+
+        long userId = getEarlyNoteListParam.getUserId();
+        Integer imageFilter = getEarlyNoteListParam.getImageFilter();
+        // 如果没有传入要获取的数据类型，则默认获取全部数据  1 则为图片类型
+        if(imageFilter == null){
+            imageFilter = 1;
+        }
+
 
         // 计算起始页码
-        pageNum = (pageNum - 1) * 10;
+        int pageNum = getEarlyNoteListParam.getPageNum();
+        Integer startIndex = (pageNum - 1) * 10;
 
-        List<NoteListVO> noteList = userMapper.getEarlyNoteList(userId,pageNum);
+
+        List<NoteListVO> noteList = userMapper.getEarlyNoteList(userId, imageFilter, startIndex);
         if (noteList.isEmpty()){
             throw new ServiceException(StatusCode.NOT_NOTE_LIST_FOUND);
         }

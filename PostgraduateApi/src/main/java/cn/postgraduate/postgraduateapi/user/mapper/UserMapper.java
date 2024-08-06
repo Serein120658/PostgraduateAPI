@@ -20,5 +20,5 @@ public interface UserMapper {
 
     List<NoteListVO> getTodayNoteList(long userId);
 
-    List<NoteListVO> getEarlyNoteList(@Param("userId") long userId,@Param("pageNum") Integer pageNum);
+    List<NoteListVO> getEarlyNoteList(@Param("userId") long userId,@Param("imageFilter") Integer imageFilter,@Param("pageNum") Integer pageNum);
 }

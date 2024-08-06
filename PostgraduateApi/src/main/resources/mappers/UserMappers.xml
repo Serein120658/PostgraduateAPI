@@ -68,8 +68,13 @@
         FROM note n
                  LEFT JOIN file f ON n.id = f.note_id
         WHERE n.user_id = #{userId}
-          AND <![CDATA[n.created_time < CURDATE()]]> AND f.file_type LIKE 'image%'
+          AND <![CDATA[n.created_time < CURDATE()]]>
+          <if test="imageFilter == 1">
+              AND f.file_type LIKE 'image%'
+          </if>
+
         ORDER BY n.created_time DESC
+
             LIMIT #{pageNum},10
     </select>
 

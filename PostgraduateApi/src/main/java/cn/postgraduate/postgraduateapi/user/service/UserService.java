@@ -1,5 +1,6 @@
 package cn.postgraduate.postgraduateapi.user.service;
 
+import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteListParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO;
@@ -16,5 +17,5 @@ public interface UserService  {
 
     List<NoteListVO> getTodayNoteList(long userId);
 
-    List<NoteListVO> getEarlyNoteList( long userId,  Integer pageNum);
+    List<NoteListVO> getEarlyNoteList(GetEarlyNoteListParam getEarlyNoteListParam);
 }

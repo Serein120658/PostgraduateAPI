@@ -2,6 +2,7 @@ package cn.postgraduate.postgraduateapi.user.controller;
 
 import cn.postgraduate.postgraduateapi.base.response.JsonResult;
 import cn.postgraduate.postgraduateapi.base.response.StatusCode;
+import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteListParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.entity.Note;
@@ -68,15 +69,12 @@ public class UserController {
     }
     /**
      * 由于昨日笔记很很多，采取一次查10条数据的方式
-     * @param userId  用户id
-     * @Param paegNum  页码
      */
     @GetMapping("getEarlyNoteList")
     @ApiOperation(value = "获取以往笔记列表")
-    public JsonResult getEarlyNoteList(@RequestParam  long userId, @RequestParam  Integer pageNum){
+    public JsonResult getEarlyNoteList(GetEarlyNoteListParam getEarlyNoteListParam){
 
-
-        List<NoteListVO> noteList = userService.getEarlyNoteList(userId,pageNum);
+        List<NoteListVO> noteList = userService.getEarlyNoteList(getEarlyNoteListParam);
 
         return JsonResult.success(noteList);
     }
