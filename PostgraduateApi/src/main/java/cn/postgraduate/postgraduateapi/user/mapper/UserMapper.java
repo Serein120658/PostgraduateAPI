@@ -18,7 +18,11 @@ public interface UserMapper {
 
     int uploadFile(File file);
 
-    List<NoteListVO> getTodayNoteList(long userId);
+    List<NoteListVO> getTodayNoteFilesList(@Param("userId") long userId,@Param("fileFilter") Integer fileFilter);
 
-    List<NoteListVO> getEarlyNoteList(@Param("userId") long userId,@Param("imageFilter") Integer imageFilter,@Param("pageNum") Integer pageNum);
+    List<NoteListVO> getEarlyNoteFilesList(@Param("userId") long userId,@Param("fileFilter") Integer fileFilter,@Param("startIndex") Integer startIndex);
+
+    List<NoteListVO> getTodayNoteRecordsList(long userId);
+
+    List<NoteListVO> getEarlyNoteRecordsList(@Param("userId") long userId, @Param("startIndex") Integer startIndex);
 }

@@ -3,7 +3,7 @@ package cn.postgraduate.postgraduateapi.user.service.impl;
 import cn.postgraduate.postgraduateapi.base.exception.ServiceException;
 import cn.postgraduate.postgraduateapi.base.response.StatusCode;
 import cn.postgraduate.postgraduateapi.user.mapper.UserMapper;
-import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteListParam;
+import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteFileListParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.entity.Note;
@@ -66,10 +66,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<NoteListVO> getTodayNoteList(long userId){
+    public List<NoteListVO> getTodayNoteFilesList(long userId,Integer fileFilter){
 
-        log.debug("获取今日笔记业务逻辑：userId", userId);
-        List<NoteListVO> noteList = userMapper.getTodayNoteList(userId);
+        log.debug("获取今日笔记业务逻辑：用户id"+ userId + "想要的文件类型id：" + fileFilter);
+
+        List<NoteListVO> noteList = userMapper.getTodayNoteFilesList(userId, fileFilter);
         if (noteList.isEmpty()){
             throw new ServiceException(StatusCode.NOT_NOTE_LIST_FOUND);
         }
@@ -79,32 +80,50 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public List<NoteListVO> getEarlyNoteList(GetEarlyNoteListParam getEarlyNoteListParam){
-        log.debug("获取以往笔记业务逻辑：getEarlyNoteListParam", getEarlyNoteListParam);
+    public List<NoteListVO> getEarlyNoteFilesList(GetEarlyNoteFileListParam getEarlyNoteFileListParam){
+        log.debug("获取以往笔记业务逻辑：getEarlyNoteListParam", getEarlyNoteFileListParam);
 
-        long userId = getEarlyNoteListParam.getUserId();
-        Integer imageFilter = getEarlyNoteListParam.getImageFilter();
+        long userId = getEarlyNoteFileListParam.getUserId();
+        Integer fileFilter = getEarlyNoteFileListParam.getFileFilter();
         // 如果没有传入要获取的数据类型，则默认获取全部数据  1 则为图片类型
-        if(imageFilter == null){
-            imageFilter = 1;
+        if(fileFilter == null){
+            fileFilter = 1;
         }
 
 
         // 计算起始页码
-        int pageNum = getEarlyNoteListParam.getPageNum();
+        int pageNum = getEarlyNoteFileListParam.getPageNum();
         Integer startIndex = (pageNum - 1) * 10;
 
 
-        List<NoteListVO> noteList = userMapper.getEarlyNoteList(userId, imageFilter, startIndex);
+        List<NoteListVO> noteList = userMapper.getEarlyNoteFilesList(userId, fileFilter, startIndex);
         if (noteList.isEmpty()){
             throw new ServiceException(StatusCode.NOT_NOTE_LIST_FOUND);
         }
         // 当获取到的数据一次小于10条的时候，说明已经没有数据了
-        // 此时要告诉用户，已经没有数据了
-//        log.debug("获取以往笔记业务逻辑：", noteList.size());
-//        if (noteList.size() < 10){
-//            throw new ServiceException(StatusCode.NO_MORE_NOTE);
-//        }
+
         return noteList;
     }
+
+
+    // 获取今日笔记记录
+    @Override
+    public List<NoteListVO> getTodayNoteRecordsList(long userId){
+        log.debug("获取今日笔记记录业务逻辑：userId", userId);
+        return userMapper.getTodayNoteRecordsList(userId);
+    }
+
+    @Override
+    public List<NoteListVO> getEarlyNoteRecordsList(long userId,Integer pageNum){
+        log.debug("获取以往笔记记录业务逻辑：userId", userId + "pageNum", pageNum);
+        if (pageNum == null){
+            pageNum = 1;
+        }
+        // 计算起始页码
+        Integer startIndex = (pageNum - 1) * 6;
+
+        return userMapper.getEarlyNoteRecordsList(userId, startIndex);
+    }
+
+
 }

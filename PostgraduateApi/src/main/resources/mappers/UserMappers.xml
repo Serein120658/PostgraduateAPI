@@ -38,44 +38,83 @@
         </collection>
     </resultMap>
 
-    <select id="getTodayNoteList" resultMap="noteListMap">
-        SELECT n.id AS note_id,
-               n.title,
-               n.description,
-               n.created_time,
-               f.id AS file_id,
-               f.file_path,
-               f.original_file_name,
-               f.file_name,
-               f.file_type
-        FROM note n
-                 LEFT JOIN file f ON n.id = f.note_id
-        WHERE n.user_id = #{userId}
-        AND DATE (n.created_time) = CURDATE() AND f.file_type LIKE 'image%'
+<!--  给首页使用的  -->
+<sql id="fileList">
+    SELECT n.id AS note_id,
+           n.title,
+           n.description,
+           n.created_time,
+           f.id AS file_id,
+           f.file_path,
+           f.original_file_name,
+           f.file_name,
+           f.file_type
+    FROM note n
+             LEFT JOIN file f ON n.id = f.note_id
+    WHERE n.user_id = #{userId}
+</sql>
+    <!-- 根据file表，获取今日的-->
+    <select id="getTodayNoteFilesList" resultMap="noteListMap">
+        <include refid="fileList"/>
+        AND DATE (n.created_time) = CURDATE()
+        <if test="fileFilter == 1">
+            AND f.file_type LIKE 'image%'
+        </if>
         ORDER BY n.created_time DESC
     </select>
-
-    <select id="getEarlyNoteList" resultMap="noteListMap">
-        SELECT n.id AS note_id,
-               n.title,
-               n.description,
-               n.created_time,
-               f.id AS file_id,
-               f.file_path,
-               f.original_file_name,
-               f.file_name,
-               f.file_type
-        FROM note n
-                 LEFT JOIN file f ON n.id = f.note_id
-        WHERE n.user_id = #{userId}
+<!--    根据file表，一次获取以往的10个文件，用于首页笔记展示-->
+    <select id="getEarlyNoteFilesList" resultMap="noteListMap">
+        <include refid="fileList"/>
           AND <![CDATA[n.created_time < CURDATE()]]>
-          <if test="imageFilter == 1">
+          <if test="fileFilter == 1">
               AND f.file_type LIKE 'image%'
           </if>
-
         ORDER BY n.created_time DESC
-
-            LIMIT #{pageNum},10
+            LIMIT #{startIndex},10
     </select>
 
+<!--    根据note表，获取今日笔记记录总数-->
+    <select id="getTodayNoteRecordsList" resultMap="noteListMap">
+        SELECT n.id AS note_id,
+               n.title,
+               n.description,
+               n.created_time,
+               f.id AS file_id,
+               f.file_path,
+               f.original_file_name,
+               f.file_name,
+               f.file_type
+        FROM (
+                 SELECT id, title, description, created_time
+                 FROM note
+                 WHERE user_id = #{userId}
+                   AND <![CDATA[created_time = CURDATE()]]>
+                 ORDER BY created_time DESC
+             ) n
+                 LEFT JOIN file f ON n.id = f.note_id
+        ORDER BY n.created_time DESC, f.id
+    </select>
+
+<!--    根据note表，一次获取6条获取以往的笔记记录-->
+    <select id="getEarlyNoteRecordsList" resultMap="noteListMap">
+        SELECT n.id AS note_id,
+               n.title,
+               n.description,
+               n.created_time,
+               f.id AS file_id,
+               f.file_path,
+               f.original_file_name,
+               f.file_name,
+               f.file_type
+        FROM (
+                 SELECT id, title, description, created_time
+                 FROM note
+                 WHERE user_id = #{userId}
+                   AND <![CDATA[created_time < CURDATE()]]>
+                 ORDER BY created_time DESC
+                     LIMIT #{startIndex}, 6
+             ) n
+                 LEFT JOIN file f ON n.id = f.note_id
+        ORDER BY n.created_time DESC, f.id
+    </select>
 </mapper>

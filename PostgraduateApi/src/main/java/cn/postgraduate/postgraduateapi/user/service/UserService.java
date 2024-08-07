@@ -1,11 +1,10 @@
 package cn.postgraduate.postgraduateapi.user.service;
 
-import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteListParam;
+import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteFileListParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.UserVO;
-import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -15,7 +14,11 @@ public interface UserService  {
 
     int uploadNote(UserUploadNoteParam userUploadNoteParam);
 
-    List<NoteListVO> getTodayNoteList(long userId);
+    List<NoteListVO> getTodayNoteFilesList(long userId, Integer fileFilter);
 
-    List<NoteListVO> getEarlyNoteList(GetEarlyNoteListParam getEarlyNoteListParam);
+    List<NoteListVO> getEarlyNoteFilesList(GetEarlyNoteFileListParam getEarlyNoteFileListParam);
+
+    List<NoteListVO> getTodayNoteRecordsList(long userId);
+
+    List<NoteListVO> getEarlyNoteRecordsList(long userId, Integer pageNum);
 }
