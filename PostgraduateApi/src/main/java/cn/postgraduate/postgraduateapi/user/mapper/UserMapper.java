@@ -25,4 +25,8 @@ public interface UserMapper {
     List<NoteListVO> getTodayNoteRecordsList(long userId);
 
     List<NoteListVO> getEarlyNoteRecordsList(@Param("userId") long userId, @Param("startIndex") Integer startIndex);
+
+    int deleteNote(long noteId);
+
+    int deleteNoteFile(long noteId);
 }

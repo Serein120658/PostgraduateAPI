@@ -125,5 +125,16 @@ public class UserServiceImpl implements UserService {
         return userMapper.getEarlyNoteRecordsList(userId, startIndex);
     }
 
+    // 删除笔记
+    @Override
+    public void deleteNote(long noteId){
+        log.debug("删除笔记业务逻辑：noteId", noteId);
+        int resultNote = userMapper.deleteNote(noteId);
+        int resultFile = userMapper.deleteNoteFile(noteId);
+        if (resultNote == 0 || resultFile == 0){
+            throw new ServiceException(StatusCode.FAILED);
+        }
+
+    }
 
 }

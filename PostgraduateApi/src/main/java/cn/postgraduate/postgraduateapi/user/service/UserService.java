@@ -21,4 +21,6 @@ public interface UserService  {
     List<NoteListVO> getTodayNoteRecordsList(long userId);
 
     List<NoteListVO> getEarlyNoteRecordsList(long userId, Integer pageNum);
+
+    void deleteNote(long noteId);
 }

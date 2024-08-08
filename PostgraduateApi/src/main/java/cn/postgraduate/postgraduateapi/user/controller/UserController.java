@@ -93,6 +93,16 @@ public class UserController {
         return JsonResult.success(noteList);
     }
 
+    // 删除笔记，不
+    @PostMapping("deleteNote/{noteId}")
+    @ApiOperation(value = "删除笔记")
+    public JsonResult deleteNote(@PathVariable long noteId){
+
+        log.debug("deleteNote" + noteId);
+        userService.deleteNote(noteId);
+        return JsonResult.success();
+    }
+
 
 
 

@@ -88,7 +88,7 @@
                  SELECT id, title, description, created_time
                  FROM note
                  WHERE user_id = #{userId}
-                   AND <![CDATA[created_time = CURDATE()]]>
+                   AND DATE (created_time) = CURDATE()
                  ORDER BY created_time DESC
              ) n
                  LEFT JOIN file f ON n.id = f.note_id
@@ -117,4 +117,17 @@
                  LEFT JOIN file f ON n.id = f.note_id
         ORDER BY n.created_time DESC, f.id
     </select>
+
+<!--    删除note表中的记录-->
+    <delete id="deleteNote">
+        DELETE
+        FROM note
+        WHERE id = #{noteId}
+    </delete>
+<!--    删除file表中的记录-->
+    <delete id="deleteNoteFile">
+        DELETE
+        FROM file
+        WHERE note_id = #{noteId}
+    </delete>
 </mapper>
