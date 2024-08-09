@@ -15,4 +15,110 @@
         VALUES (#{fileName}, #{filePath}, #{fileSize}, #{fileType}, #{noteId}, #{originalFileName})
     </insert>
 
+    <resultMap id="noteListMap" type="cn.postgraduate.postgraduateapi.note.pojo.vo.NoteListVO">
+        <id column="note_id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="created_time" property="createdTime"/>
+        <collection property="fileList" ofType="cn.postgraduate.postgraduateapi.note.pojo.vo.FileListVO">
+            <id column="file_id" property="id"/>
+            <result column="file_path" property="filePath"/>
+            <result column="original_file_name" property="originalFileName"/>
+            <result column="file_name" property="fileName"/>
+            <result column="file_type" property="fileType"/>
+        </collection>
+    </resultMap>
+
+    <!--  给首页使用的  -->
+    <sql id="fileList">
+        SELECT n.id AS note_id,
+               n.title,
+               n.description,
+               n.created_time,
+               f.id AS file_id,
+               f.file_path,
+               f.original_file_name,
+               f.file_name,
+               f.file_type
+        FROM note n
+                 LEFT JOIN file f ON n.id = f.note_id
+        WHERE n.user_id = #{userId}
+    </sql>
+    <!-- 根据file表，获取今日的-->
+    <select id="getTodayNoteFilesList" resultMap="noteListMap">
+        <include refid="fileList"/>
+        AND DATE (n.created_time) = CURDATE()
+        <if test="fileFilter == 1">
+            AND f.file_type LIKE 'image%'
+        </if>
+        ORDER BY n.created_time DESC
+    </select>
+    <!--    根据file表，一次获取以往的10个文件，用于首页笔记展示-->
+    <select id="getEarlyNoteFilesList" resultMap="noteListMap">
+        <include refid="fileList"/>
+        AND <![CDATA[n.created_time < CURDATE()]]>
+        <if test="fileFilter == 1">
+            AND f.file_type LIKE 'image%'
+        </if>
+        ORDER BY n.created_time DESC
+        LIMIT #{startIndex},10
+    </select>
+
+    <!--    根据note表，获取今日笔记记录总数-->
+    <select id="getTodayNoteRecordsList" resultMap="noteListMap">
+        SELECT n.id AS note_id,
+               n.title,
+               n.description,
+               n.created_time,
+               f.id AS file_id,
+               f.file_path,
+               f.original_file_name,
+               f.file_name,
+               f.file_type
+        FROM (
+                 SELECT id, title, description, created_time
+                 FROM note
+                 WHERE user_id = #{userId}
+                   AND DATE (created_time) = CURDATE()
+        ORDER BY created_time DESC
+            ) n
+            LEFT JOIN file f ON n.id = f.note_id
+        ORDER BY n.created_time DESC, f.id
+    </select>
+
+    <!--    根据note表，一次获取6条获取以往的笔记记录-->
+    <select id="getEarlyNoteRecordsList" resultMap="noteListMap">
+        SELECT n.id AS note_id,
+               n.title,
+               n.description,
+               n.created_time,
+               f.id AS file_id,
+               f.file_path,
+               f.original_file_name,
+               f.file_name,
+               f.file_type
+        FROM (
+                 SELECT id, title, description, created_time
+                 FROM note
+                 WHERE user_id = #{userId}
+                   AND <![CDATA[created_time < CURDATE()]]>
+                 ORDER BY created_time DESC
+                     LIMIT #{startIndex}, 6
+             ) n
+                 LEFT JOIN file f ON n.id = f.note_id
+        ORDER BY n.created_time DESC, f.id
+    </select>
+
+    <!--    删除note表中的记录-->
+    <delete id="deleteNote">
+        DELETE
+        FROM note
+        WHERE id = #{noteId}
+    </delete>
+    <!--    删除file表中的记录-->
+    <delete id="deleteNoteFile">
+        DELETE
+        FROM file
+        WHERE note_id = #{noteId}
+    </delete>
 </mapper>
