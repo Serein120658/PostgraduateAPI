@@ -1,9 +1,8 @@
-package cn.postgraduate.postgraduateapi.user.pojo.entity;
+package cn.postgraduate.postgraduateapi.note.pojo.entity;
 
 import lombok.Data;
 
 import java.util.Date;
-import java.util.List;
 
 @Data
 public class Note {

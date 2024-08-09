@@ -11,19 +11,6 @@
           and password = #{password}
     </select>
 
-<!--    插入note表-->
-    <insert id="uploadNote" parameterType="cn.postgraduate.postgraduateapi.user.pojo.entity.Note" useGeneratedKeys="true" keyProperty="id">
-        insert into note(id,title, description, created_time, updated_at, user_id)
-        values (null,#{title}, #{description}, #{createdTime}, #{updatedAt}, #{userId})
-    </insert>
-
-<!--    插入file表-->
-    <insert id="uploadFile" parameterType="cn.postgraduate.postgraduateapi.user.pojo.entity.File" keyProperty="id">
-        insert into file(file_name, file_path, file_size, file_type, note_id, original_file_name)
-        values (#{fileName}, #{filePath}, #{fileSize}, #{fileType}, #{noteId}, #{originalFileName})
-    </insert>
-
-
     <resultMap id="noteListMap" type="cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO">
         <id column="note_id" property="id"/>
         <result column="title" property="title"/>

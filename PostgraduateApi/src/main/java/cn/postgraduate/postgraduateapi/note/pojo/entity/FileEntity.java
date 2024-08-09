@@ -1,10 +1,10 @@
-package cn.postgraduate.postgraduateapi.user.pojo.entity;
+package cn.postgraduate.postgraduateapi.note.pojo.entity;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 @Data
-public class File {
+public class FileEntity {
     private long id;
 
     private String fileName;

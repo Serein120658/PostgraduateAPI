@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.postgraduate.postgraduateapi.note.mapper.NoteMapper">
+<!--    插入笔记-->
+    <insert id="uploadNote" parameterType="cn.postgraduate.postgraduateapi.note.pojo.entity.Note" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO note(id,title, description, created_time, updated_at, user_id)
+        VALUES (#{id},#{title}, #{description}, #{createdTime}, #{updatedAt}, #{userId})
+    </insert>
+
+<!--    插入文件-->
+    <insert id="uploadFile" parameterType="cn.postgraduate.postgraduateapi.note.pojo.entity.FileEntity">
+        INSERT INTO file(file_name, file_path, file_size, file_type, note_id, original_file_name)
+        VALUES (#{fileName}, #{filePath}, #{fileSize}, #{fileType}, #{noteId}, #{originalFileName})
+    </insert>
+
+</mapper>

@@ -1,4 +1,4 @@
-package cn.postgraduate.postgraduateapi.user.pojo.dto;
+package cn.postgraduate.postgraduateapi.note.pojo.dto;
 
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
@@ -6,7 +6,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 @Data
-public class UserUploadNoteParam {
+public class UploadNoteParam {
     private long userId;
 
     private String title;

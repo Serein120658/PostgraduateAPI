@@ -2,7 +2,6 @@ package cn.postgraduate.postgraduateapi.user.service;
 
 import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteFileListParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
-import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.UserVO;
 
@@ -12,7 +11,6 @@ public interface UserService  {
 
     UserVO login(UserLoginParam userLoginParam);
 
-    int uploadNote(UserUploadNoteParam userUploadNoteParam);
 
     List<NoteListVO> getTodayNoteFilesList(long userId, Integer fileFilter);
 

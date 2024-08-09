@@ -4,7 +4,6 @@ import cn.postgraduate.postgraduateapi.base.response.JsonResult;
 import cn.postgraduate.postgraduateapi.base.response.StatusCode;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.GetEarlyNoteFileListParam;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
-import cn.postgraduate.postgraduateapi.user.pojo.dto.UserUploadNoteParam;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.NoteListVO;
 import cn.postgraduate.postgraduateapi.user.pojo.vo.UserVO;
 import cn.postgraduate.postgraduateapi.user.service.UserService;
@@ -41,16 +40,6 @@ public class UserController {
         return JsonResult.success(userVO);
     }
 
-    @PostMapping("uploadNote")
-    @ApiOperation(value = "上传笔记")
-    public JsonResult uploadNote(@ModelAttribute UserUploadNoteParam userUploadNoteParam){
-
-        log.debug("uploadNote" + userUploadNoteParam.toString());
-
-        userService.uploadNote(userUploadNoteParam);
-
-        return new JsonResult(StatusCode.SUCCESS_UPLOAD_NOTE);
-    }
 
     @GetMapping("getTodayNoteFilesList")
     @ApiOperation(value = "获取今日笔记文件列表")
