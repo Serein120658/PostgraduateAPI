@@ -2,10 +2,12 @@ package cn.postgraduate.postgraduateapi.base.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.bind.annotation.RestController;
 import springfox.documentation.builders.ApiInfoBuilder;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
 import springfox.documentation.service.ApiInfo;
+import springfox.documentation.service.Contact;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
@@ -22,11 +24,10 @@ public class Knife4jConfig {
                 // select()：生成 API 文档的选择器，用于指定要生成哪些 API 文档
                 .select()
                 // apis()：指定要生成哪个包下的 API 文档
-                .apis(RequestHandlerSelectors.basePackage("cn.postgraduate.postgraduateapi.*.controller"))
+//                .apis(RequestHandlerSelectors.basePackage("cn.postgraduate.postgraduateapi.*.controller"))
+                .apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
                 // paths()：指定要生成哪个 URL 匹配模式下的 API 文档。这里使用 PathSelectors.any()，表示生成所有的 API 文档。
                 .paths(PathSelectors.any())
-                // 添加作者
-
                 .build();
     }
 
@@ -39,6 +40,7 @@ public class Knife4jConfig {
                 .description("postgraduate项目在线API文档")
                 // 文档版本号
                 .version("1.0")
+                .contact(new Contact("postgraduate", "", "serein12658@gmail.com"))
                 .build();
     }
 }
