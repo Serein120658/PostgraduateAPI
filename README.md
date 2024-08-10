@@ -12,5 +12,7 @@ spring boot
 mybatis
 lombok
 
+### 接口文档
 
+![image-20240810164517493](https://gitee.com/Serein120658/postgraduate-for-f/raw/master/img/image-20240810164517493.png)
 
