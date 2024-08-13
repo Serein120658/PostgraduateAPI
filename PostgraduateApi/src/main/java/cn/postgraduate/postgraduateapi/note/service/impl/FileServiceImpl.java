@@ -47,6 +47,8 @@ public class FileServiceImpl implements FileService {
             String timestamp = SDF.format(new Date());
             // 获取文件后缀
             String fileExtension = FilenameUtils.getExtension(file.getOriginalFilename());
+            // 对于文件名，可以使用java中的uuid去创建随机的文件名，但是不怎么能读懂，所以使用时间戳
+
             String newFileName = FILE_NAME_START+"_" + timestamp + "." + fileExtension;
             fileEntity.setFileName(newFileName);
 
@@ -57,6 +59,11 @@ public class FileServiceImpl implements FileService {
 
             // 确保目录存在
             Files.createDirectories(uploadPath);
+
+            // 也可以使用tansferToFile()方法，但是需要处理异常
+            // 前提先创建file对象
+            // File file = new File(path);  path 文件存放的路径
+            // file.transferTo(filePath);
 
             // 设置文件路径（这里使用相对路径，以便于在数据库中存储和后续访问）
             fileEntity.setFilePath("/img/" + newFileName);

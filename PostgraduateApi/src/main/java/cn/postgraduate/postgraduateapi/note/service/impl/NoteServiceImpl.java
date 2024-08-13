@@ -49,7 +49,7 @@ public class NoteServiceImpl implements NoteService {
         long noteId = note.getId();
         List<MultipartFile> fileList = uploadNoteParam.getFileList();
         // 遍历数组
-        log.debug("fileList:{}",fileList);
+//        log.debug("fileList:{}",fileList);
         for (MultipartFile file : fileList){
             fileService.saveFile(file, noteId);
         }

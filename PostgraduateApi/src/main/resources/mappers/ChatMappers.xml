@@ -6,4 +6,17 @@
 
 
 <!--    存入数据库-->
+
+<!--    获取好友列表-->
+<select id="getFriendList" resultType="cn.postgraduate.postgraduateapi.user.pojo.vo.UserVO">
+    SELECT u.id, u.username, u.avatar, u.phone, u.nickname, u.age
+    FROM user u
+    WHERE u.id IN (
+        SELECT f.friend_id
+        FROM friendships f
+        WHERE f.user_id = #{userId} AND f.status = 'accepted'
+    ) OR u.id = #{userId}
+</select>
+
+
 </mapper>

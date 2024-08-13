@@ -26,7 +26,6 @@ public class WebSocketSingleServer implements InitializingBean {
 
     //
     private static WebSocketSingleService webSocketSingleService;
-    private static ObjectMapper objectMapper = new ObjectMapper();
 
     @Autowired
     public void setWebSocketSingleService(WebSocketSingleService webSocketSingleService) {
@@ -49,6 +48,9 @@ public class WebSocketSingleServer implements InitializingBean {
     public void onMessage(String message, Session session) {
         // 从session中获取到用户的id
         log.debug("Received message: " + message);
+
+        // 将消息发送到消息处理类中
+
 
     }
 
