@@ -1,8 +1,10 @@
 package cn.postgraduate.postgraduateapi.chat.server;
 
-import cn.postgraduate.postgraduateapi.chat.pojo.dto.MessageParam;
 import cn.postgraduate.postgraduateapi.chat.service.WebSocketSingleService;
+
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.util.JSONPObject;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,7 @@ import javax.websocket.OnMessage;
 import javax.websocket.OnOpen;
 import javax.websocket.Session;
 import javax.websocket.server.ServerEndpoint;
+import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -39,6 +42,8 @@ public class WebSocketSingleServer implements InitializingBean {
     @OnOpen
     public void onOpen(Session session) {
         String userId = session.getQueryString();
+        // 将userId=拆分
+        userId = userId.substring(userId.indexOf("=") + 1);
         sessionMap.put(userId, session);
         log.debug("New WebSocket connection: " + userId);
     }
@@ -49,7 +54,25 @@ public class WebSocketSingleServer implements InitializingBean {
         // 从session中获取到用户的id
         log.debug("Received message: " + message);
 
-        // 将消息发送到消息处理类中
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            JsonNode jsonNode = mapper.readTree(message);
+            String receiverId = jsonNode.get("receiverId").asText();
+            String content = jsonNode.get("content").asText();
+            log.debug("Received message from user: " + receiverId);
+
+            Session recipientSession = sessionMap.get(receiverId);
+            if (recipientSession != null && recipientSession.isOpen()) {
+                recipientSession.getBasicRemote().sendText(content);
+                log.debug("消息已转发给用户: " + receiverId);
+            } else {
+                log.debug("接收者未找到或未连接: " + receiverId);
+            }
+        } catch (IOException e) {
+            log.error("处理消息失败", e);
+        }
+
+
 
 
     }
