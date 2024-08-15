@@ -1,10 +1,8 @@
-package cn.postgraduate.postgraduateapi.chat.server;
+package cn.postgraduate.postgraduateapi.websocket.server;
 
-import cn.postgraduate.postgraduateapi.chat.service.WebSocketSingleService;
-
+import cn.postgraduate.postgraduateapi.websocket.service.WebSocketSingleService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.util.JSONPObject;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
