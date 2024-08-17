@@ -54,18 +54,33 @@ public class WebSocketSingleServer implements InitializingBean {
 
         ObjectMapper mapper = new ObjectMapper();
         try {
+            // 获取当前会话的用户id
+            String userId = session.getQueryString();
+            userId = userId.substring(userId.indexOf("=") + 1);
+            log.debug("Received message from user: " + userId);
+
             JsonNode jsonNode = mapper.readTree(message);
             String receiverId = jsonNode.get("receiverId").asText();
             String content = jsonNode.get("content").asText();
-            log.debug("Received message from user: " + receiverId);
+//            log.debug("Received message from user: " + receiverId);
 
-            Session recipientSession = sessionMap.get(receiverId);
-            if (recipientSession != null && recipientSession.isOpen()) {
-                recipientSession.getBasicRemote().sendText(content);
-                log.debug("消息已转发给用户: " + receiverId);
-            } else {
-                log.debug("接收者未找到或未连接: " + receiverId);
+            // 如果转发的是自己，那么就不需要转发消息了
+            if(userId.equals(receiverId)){
+                // 理论上将消息存在数据库中，但是微信不是这样做的
+                log.debug("消息来自自己: " + receiverId);
+            }else{
+                Session recipientSession = sessionMap.get(receiverId);
+                if (recipientSession != null && recipientSession.isOpen()) {
+                    // 转发的时候将当前会话的的用户id也发送过去
+                    String contents = "{\"senderId\":\"" + userId + "\",\"content\":\"" + content + "\"}";
+                    log.debug("转发消息给用户: " + contents);
+                    recipientSession.getBasicRemote().sendText(contents);
+                } else {
+                    log.debug("接收者未找到或未连接: " + receiverId);
+                }
             }
+
+
         } catch (IOException e) {
             log.error("处理消息失败", e);
         }
