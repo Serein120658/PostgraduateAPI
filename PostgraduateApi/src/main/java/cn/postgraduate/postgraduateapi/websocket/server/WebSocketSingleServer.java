@@ -73,7 +73,8 @@ public class WebSocketSingleServer implements InitializingBean {
                 if (recipientSession != null && recipientSession.isOpen()) {
                     // 转发的时候将当前会话的的用户id也发送过去
                     String contents = "{\"senderId\":\"" + userId + "\",\"content\":\"" + content + "\"}";
-                    log.debug("转发消息给用户: " + contents);
+//                    log.debug("转发消息给用户: " + contents);
+                    // 将消息转发给对应的好友
                     recipientSession.getBasicRemote().sendText(contents);
                 } else {
                     log.debug("接收者未找到或未连接: " + receiverId);
