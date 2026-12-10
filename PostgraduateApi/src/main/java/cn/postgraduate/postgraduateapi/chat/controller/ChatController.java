@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @Slf4j
@@ -21,7 +22,7 @@ public class ChatController {
     // 获取好友列表
     @GetMapping("/getFriendList")
     @Operation(summary = "获取好友列表")
-    public JsonResult getFriendList(long userId) {
+    public JsonResult getFriendList(@RequestParam("userId") long userId) {
         log.debug("获取好友列表: {}", userId);
 
         var friendList = chatService.getFriendList(userId);

@@ -34,7 +34,8 @@ public class NoteController {
     // 获取今日笔记文件列表
     @GetMapping("getTodayNoteFilesList")
     @Operation(summary = "获取今日笔记文件列表")
-    public JsonResult getTodayNoteFilesList(@RequestParam Integer userId, @RequestParam Integer fileFilter) {
+    public JsonResult getTodayNoteFilesList(@RequestParam("userId") Integer userId,
+                                            @RequestParam("fileFilter") Integer fileFilter) {
         log.debug("获取今日笔记文件列表参数: userId={}, fileFilter={}", userId, fileFilter);
 
         var noteListVOList = noteService.getTodayNoteFilesList(userId, fileFilter);
@@ -55,7 +56,7 @@ public class NoteController {
 
     @GetMapping("getTodayNoteRecords")
     @Operation(summary = "获取今日笔记上传记录")
-    public JsonResult getTodayNoteRecords(@RequestParam long userId) {
+    public JsonResult getTodayNoteRecords(@RequestParam("userId") long userId) {
         log.debug("getTodayNoteRecords: {}", userId);
 
         var noteList = noteService.getTodayNoteRecordsList(userId);
@@ -65,7 +66,8 @@ public class NoteController {
 
     @GetMapping("getEarlyNoteRecords")
     @Operation(summary = "获取以往笔记上传记录")
-    public JsonResult getEarlyNoteRecords(@RequestParam long userId, @RequestParam Integer pageNum) {
+    public JsonResult getEarlyNoteRecords(@RequestParam("userId") long userId,
+                                          @RequestParam("pageNum") Integer pageNum) {
         var noteList = noteService.getEarlyNoteRecordsList(userId, pageNum);
 
         return JsonResult.success(noteList);
@@ -74,7 +76,7 @@ public class NoteController {
     // 删除笔记，不
     @PostMapping("deleteNote/{noteId}")
     @Operation(summary = "删除笔记")
-    public JsonResult deleteNote(@PathVariable long noteId) {
+    public JsonResult deleteNote(@PathVariable("noteId") long noteId) {
         log.debug("deleteNote: {}", noteId);
         noteService.deleteNote(noteId);
         return JsonResult.success();
