@@ -1,46 +1,38 @@
 package cn.postgraduate.postgraduateapi.base.config;
 
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.info.Info;
+import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.bind.annotation.RestController;
-import springfox.documentation.builders.ApiInfoBuilder;
-import springfox.documentation.builders.PathSelectors;
-import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.service.ApiInfo;
-import springfox.documentation.service.Contact;
-import springfox.documentation.spi.DocumentationType;
-import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
 
 @Configuration
-@EnableSwagger2WebMvc
 public class Knife4jConfig {
-    //配置Swagger2的Docket的Bean实例
+
+    // 配置 OpenAPI 文档基本信息
     @Bean
-    public Docket createRestApi() {
-        return new Docket(DocumentationType.SWAGGER_2)
-                // apiInfo()：配置 API 的一些基本信息，比如：文档标题title，文档描述description，文档版本号version
-                .apiInfo(apiInfo())
-                // select()：生成 API 文档的选择器，用于指定要生成哪些 API 文档
-                .select()
-                // apis()：指定要生成哪个包下的 API 文档
-//                .apis(RequestHandlerSelectors.basePackage("cn.postgraduate.postgraduateapi.*.controller"))
-                .apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
-                // paths()：指定要生成哪个 URL 匹配模式下的 API 文档。这里使用 PathSelectors.any()，表示生成所有的 API 文档。
-                .paths(PathSelectors.any())
-                .build();
+    public OpenAPI createOpenApi() {
+        return new OpenAPI()
+                .info(new Info()
+                        // 文档标题
+                        .title("postgraduate项目")
+                        // 文档描述信息
+                        .description("postgraduate项目在线API文档")
+                        // 文档版本号
+                        .version("1.0")
+                        .contact(new Contact()
+                                .name("postgraduate")
+                                .email("serein12658@gmail.com")));
     }
 
-    //文档信息配置
-    private ApiInfo apiInfo() {
-        return new ApiInfoBuilder()
-                // 文档标题
-                .title("postgraduate项目")
-                // 文档描述信息
-                .description("postgraduate项目在线API文档")
-                // 文档版本号
-                .version("1.0")
-                .contact(new Contact("postgraduate", "", "serein12658@gmail.com"))
+    // 配置扫描的接口分组
+    @Bean
+    public GroupedOpenApi defaultApi() {
+        return GroupedOpenApi.builder()
+                .group("default")
+                .packagesToScan("cn.postgraduate.postgraduateapi")
+                .pathsToMatch("/**")
                 .build();
     }
 }

@@ -19,10 +19,10 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserVO login(UserLoginParam userLoginParam) {
-        log.debug("用户登录业务逻辑：userLoginParam", userLoginParam);
+        log.debug("用户登录业务逻辑：userLoginParam={}", userLoginParam);
 
-        UserVO userVO = userMapper.login(userLoginParam);
-        if (userVO == null){
+        var userVO = userMapper.login(userLoginParam);
+        if (userVO == null) {
             throw new ServiceException(StatusCode.PHONE_PASSWORD_ERROR);
         }
         return userVO;

@@ -1,17 +1,17 @@
 package cn.postgraduate.postgraduateapi.websocket.server;
 
 import cn.postgraduate.postgraduateapi.websocket.service.WebSocketSingleService;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.websocket.OnClose;
+import jakarta.websocket.OnMessage;
+import jakarta.websocket.OnOpen;
+import jakarta.websocket.Session;
+import jakarta.websocket.server.ServerEndpoint;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import javax.websocket.OnMessage;
-import javax.websocket.OnOpen;
-import javax.websocket.Session;
-import javax.websocket.server.ServerEndpoint;
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -25,7 +25,8 @@ import java.util.concurrent.ConcurrentHashMap;
 @ServerEndpoint("/imsinglechat")
 public class WebSocketSingleServer implements InitializingBean {
 
-    //
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     private static WebSocketSingleService webSocketSingleService;
 
     @Autowired
@@ -36,63 +37,75 @@ public class WebSocketSingleServer implements InitializingBean {
     // 使用map存储所有连接的session
     private static final Map<String, Session> sessionMap = new ConcurrentHashMap<>();
 
+    private record ForwardMessage(String senderId, String content) {
+    }
+
     // 连接成功后，执行该方法
     @OnOpen
     public void onOpen(Session session) {
-        String userId = session.getQueryString();
-        // 将userId=拆分
-        userId = userId.substring(userId.indexOf("=") + 1);
-        sessionMap.put(userId, session);
-        log.debug("New WebSocket connection: " + userId);
+        var userId = extractUserId(session);
+        if (userId != null) {
+            sessionMap.put(userId, session);
+            log.debug("New WebSocket connection: {}", userId);
+        }
+    }
+
+    @OnClose
+    public void onClose(Session session) {
+        var userId = extractUserId(session);
+        if (userId != null) {
+            sessionMap.remove(userId, session);
+            log.debug("Closed WebSocket connection: {}", userId);
+        }
     }
 
     // 处理文本新消息
     @OnMessage
     public void onMessage(String message, Session session) {
-        // 从session中获取到用户的id
-        log.debug("Received message: " + message);
+        log.debug("Received message: {}", message);
 
-        ObjectMapper mapper = new ObjectMapper();
         try {
             // 获取当前会话的用户id
-            String userId = session.getQueryString();
-            userId = userId.substring(userId.indexOf("=") + 1);
-            log.debug("Received message from user: " + userId);
+            var userId = extractUserId(session);
+            if (userId == null) {
+                log.warn("Missing userId query parameter on session: {}", session.getId());
+                return;
+            }
+            log.debug("Received message from user: {}", userId);
 
-            JsonNode jsonNode = mapper.readTree(message);
-            String receiverId = jsonNode.get("receiverId").asText();
-            String content = jsonNode.get("content").asText();
-//            log.debug("Received message from user: " + receiverId);
+            var jsonNode = OBJECT_MAPPER.readTree(message);
+            var receiverId = jsonNode.get("receiverId").asText();
+            var content = jsonNode.get("content").asText();
 
             // 如果转发的是自己，那么就不需要转发消息了
-            if(userId.equals(receiverId)){
+            if (userId.equals(receiverId)) {
                 // 理论上将消息存在数据库中，但是微信不是这样做的
-                log.debug("消息来自自己: " + receiverId);
-            }else{
-                Session recipientSession = sessionMap.get(receiverId);
-                if (recipientSession != null && recipientSession.isOpen()) {
-                    // 转发的时候将当前会话的的用户id也发送过去
-                    String contents = "{\"senderId\":\"" + userId + "\",\"content\":\"" + content + "\"}";
-//                    log.debug("转发消息给用户: " + contents);
-                    // 将消息转发给对应的好友
-                    recipientSession.getBasicRemote().sendText(contents);
-                } else {
-                    log.debug("接收者未找到或未连接: " + receiverId);
-                }
+                log.debug("消息来自自己: {}", receiverId);
+                return;
             }
 
-
+            var recipientSession = sessionMap.get(receiverId);
+            if (recipientSession != null && recipientSession.isOpen()) {
+                // 转发的时候将当前会话的用户id也发送过去
+                var payload = OBJECT_MAPPER.writeValueAsString(new ForwardMessage(userId, content));
+                // 将消息转发给对应的好友
+                recipientSession.getBasicRemote().sendText(payload);
+            } else {
+                log.debug("接收者未找到或未连接: {}", receiverId);
+            }
         } catch (IOException e) {
             log.error("处理消息失败", e);
         }
-
-
-
-
     }
 
-
-
+    private static String extractUserId(Session session) {
+        var query = session.getQueryString();
+        if (query == null || query.isBlank()) {
+            return null;
+        }
+        var eqIdx = query.indexOf('=');
+        return eqIdx >= 0 ? query.substring(eqIdx + 1) : query;
+    }
 
     @Override
     public void afterPropertiesSet() throws Exception {

@@ -2,11 +2,9 @@ package cn.postgraduate.postgraduateapi.base.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 
 @Getter
 @AllArgsConstructor
-@NoArgsConstructor
 public enum StatusCode {
 
     SUCCESS(1265500, "成功"),
@@ -27,9 +25,6 @@ public enum StatusCode {
     USER_HAS_EXIST(1265513, "用户已存在"),
     USER_NOT_LOGIN(1265514, "用户未登录");
 
-
-
-
-    private Integer code;
-    private String message;
+    private final Integer code;
+    private final String message;
 }

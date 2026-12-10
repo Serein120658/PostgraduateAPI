@@ -6,12 +6,13 @@ import lombok.Getter;
 /**
  * 自定义业务异常类
  */
+@Getter
 public class ServiceException extends RuntimeException {
 
-    @Getter
-    private StatusCode statusCode;
+    private final StatusCode statusCode;
 
     public ServiceException(StatusCode statusCode) {
+        super(statusCode.getMessage());
         this.statusCode = statusCode;
     }
 }

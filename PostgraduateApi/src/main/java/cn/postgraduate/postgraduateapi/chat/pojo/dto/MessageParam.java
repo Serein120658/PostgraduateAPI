@@ -1,18 +1,15 @@
 package cn.postgraduate.postgraduateapi.chat.pojo.dto;
 
-import io.swagger.annotations.ApiModelProperty;
-import lombok.Data;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * 用于获取消息的参数
  */
-@Data
-public class MessageParam {
+public record MessageParam(
+        @Schema(description = "接收者id")
+        long receiverId,
 
-    @ApiModelProperty(value = "接收者id")
-    private long receiverId;
-
-    @ApiModelProperty(value = "消息内容")  // 纯文本
-    private String content;
-
+        @Schema(description = "消息内容") // 纯文本
+        String content
+) {
 }

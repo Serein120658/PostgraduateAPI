@@ -1,6 +1,6 @@
 package cn.postgraduate.postgraduateapi.note.pojo.entity;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
@@ -9,7 +9,7 @@ public class FileEntity {
 
     private String fileName;
 
-    @ApiModelProperty(value = "原始文件名")
+    @Schema(description = "原始文件名")
     private String originalFileName;
 
     private String filePath;
@@ -17,6 +17,6 @@ public class FileEntity {
     private long fileSize;
 
     private String fileType;
-    @ApiModelProperty(value = "笔记id")
+    @Schema(description = "笔记id")
     private long noteId;
 }

@@ -2,10 +2,9 @@ package cn.postgraduate.postgraduateapi.user.controller;
 
 import cn.postgraduate.postgraduateapi.base.response.JsonResult;
 import cn.postgraduate.postgraduateapi.user.pojo.dto.UserLoginParam;
-import cn.postgraduate.postgraduateapi.user.pojo.vo.UserVO;
 import cn.postgraduate.postgraduateapi.user.service.UserService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
  */
 
 @Slf4j
-@Api(tags = "用户模块")
+@Tag(name = "用户模块")
 @RestController
 @RequestMapping("/v1/users/api/")
 public class UserController {
@@ -28,10 +27,10 @@ public class UserController {
 
 
     @PostMapping("login")
-    @ApiOperation(value = "用户登录")
+    @Operation(summary = "用户登录")
     public JsonResult login(@RequestBody UserLoginParam userLoginParam) {
-        log.debug("login" + userLoginParam.toString());
-        UserVO userVO = userService.login(userLoginParam);
+        log.debug("login: {}", userLoginParam);
+        var userVO = userService.login(userLoginParam);
         return JsonResult.success(userVO);
     }
 

@@ -2,7 +2,7 @@ package cn.postgraduate.postgraduateapi.note.pojo.vo;
 
 import lombok.Data;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -13,7 +13,7 @@ public class NoteListVO {
 
     private String description;
 
-    private Date createdTime;
+    private LocalDateTime createdTime;
 
     private List<FileListVO> fileList;
 }
